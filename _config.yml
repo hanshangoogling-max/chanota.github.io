@@ -2,17 +2,22 @@
 # Site settings
 # -----------------------------------------------------------------------------
 
-title: Zihan CHEN  # the website title (if blank, full name will be used instead)
-first_name: Zihan
-last_name: CHEN
+# Demo/placeholder site for YUE Sicheng (SUSTech). The name is written
+# surname-first, so `first_name` holds the surname and `last_name` the given
+# name: every template that prints "first last" (footer, metadata) then shows
+# exactly "YUE Sicheng".
+title: YUE Sicheng  # the website title (if blank, full name will be used instead)
+first_name: YUE
+last_name: Sicheng
 contact_note: >
-  Wake up and work hard!
+  Placeholder tagline — replace with your own.
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  A simple, whitespace theme for academics. Based on [*folio](https://github.com/bogoli/-folio) design.
+  Academic website of YUE Sicheng at the Southern University of Science and Technology (SUSTech), Shenzhen, China. Placeholder content for a design preview.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> ·
   <a href="https://github.com/alshedivat/al-folio">al-folio</a> ·
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
+  Placeholder content — no real data.
 keywords: jekyll, jekyll-theme, academic-website, portfolio-website # add your own keywords or leave empty
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: ⚛️ # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
@@ -219,8 +224,10 @@ display_categories: ["external-services"] # these categories will be displayed o
 # -----------------------------------------------------------------------------
 
 scholar:
-  last_name: [Chen]
-  first_name: [Zihan]
+  # BibTeX style name of the site owner, used to bold own author entries on the
+  # publications page (must match `author = {Yue, Sicheng}` in papers.bib).
+  last_name: [Yue]
+  first_name: [Sicheng]
 
   style: apa
   locale: en

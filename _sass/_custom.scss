@@ -134,6 +134,7 @@ html[data-theme="dark"] .bento-avatar {
   font-weight: 700;
   line-height: 1.25;
   color: var(--global-text-color);
+  overflow-wrap: anywhere;
 }
 
 .bento-role {
@@ -142,6 +143,7 @@ html[data-theme="dark"] .bento-avatar {
   font-weight: 500;
   line-height: 1.4;
   color: var(--global-text-color);
+  overflow-wrap: anywhere;
 }
 
 .bento-affiliation {
@@ -149,6 +151,7 @@ html[data-theme="dark"] .bento-avatar {
   font-size: 0.82rem;
   line-height: 1.45;
   color: var(--bento-muted);
+  overflow-wrap: anywhere;
 }
 
 .bento-email {
@@ -345,9 +348,11 @@ html[data-theme="dark"] .bento-avatar {
   }
 
   .bento-news-text {
+    min-width: 0;
     color: var(--global-text-color);
     font-size: 0.82rem;
     line-height: 1.55;
+    overflow-wrap: anywhere;
 
     a {
       color: var(--bento-accent);
@@ -366,6 +371,7 @@ html[data-theme="dark"] .bento-avatar {
 }
 
 .bento-pub {
+  min-width: 0;
   padding-left: 14px;
   border-left: 2px solid var(--bento-accent-border);
 }
@@ -376,6 +382,7 @@ html[data-theme="dark"] .bento-avatar {
   font-weight: 600;
   line-height: 1.45;
   color: var(--global-text-color);
+  overflow-wrap: anywhere;
 
   a {
     color: inherit;
@@ -392,6 +399,7 @@ html[data-theme="dark"] .bento-avatar {
   color: var(--bento-muted);
   font-size: 0.81rem;
   line-height: 1.5;
+  overflow-wrap: anywhere;
 
   strong {
     color: var(--global-text-color);

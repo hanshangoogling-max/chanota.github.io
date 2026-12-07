@@ -1,10 +1,12 @@
 # this file contains the social media links and usernames of the author
 # the socials will be displayed in the order they are defined here
 # for more information, please refer to the documentation of jekyll-socials plugin: https://github.com/george-gca/jekyll-socials
-cv_pdf: /assets/pdf/gitio.pdf # path to your CV PDF file
-email: chenhaha5200@gmail.com # your email address
+# NOTE: this is a demo/placeholder profile — every value below is a placeholder.
+cv_pdf: /assets/pdf/example_pdf.pdf # template placeholder PDF (not a real CV)
+email: sicheng.yue@example.com # placeholder email address
 rss_icon: true # comment this line to hide the RSS icon
-scholar_userid: L081H74AAAAJ # your Google Scholar ID
+scholar_userid: "#" # placeholder: no real Google Scholar profile yet
+github_username: hanshangoogling-max # the demo owner's GitHub account
 # wechat_qr: # filename of your wechat qr-code saved as an image (e.g., wechat-qr.png if saved to assets/img/wechat-qr.png)
 # whatsapp_number: # your WhatsApp number (full phone number in international format. Omit any zeroes, brackets, or dashes when adding the phone number in international format.)
 # custom_social: # can be any name here other than the ones already defined in the jekyll-socials plugin

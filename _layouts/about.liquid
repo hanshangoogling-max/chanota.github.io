@@ -8,7 +8,15 @@ layout: default
 
 {%- assign scholar_user = site.data.socials.scholar_userid -%}
 {%- assign email_address = site.data.socials.email -%}
-{%- assign cv_url = site.data.socials.cv_pdf | default: '/assets/pdf/gitio.pdf' -%}
+{%- assign cv_url = site.data.socials.cv_pdf | default: '/assets/pdf/example_pdf.pdf' -%}
+{%- comment -%}
+  A scholar_userid of "#" is the documented "no real profile yet" placeholder,
+  so link the button to a harmless in-page anchor instead of a scholar URL.
+{%- endcomment -%}
+{%- assign scholar_href = 'https://scholar.google.com/citations?user=' | append: scholar_user -%}
+{%- if scholar_user == '#' -%}
+  {%- assign scholar_href = '#' -%}
+{%- endif -%}
 
 <div class="about-bento">
   <!-- Left column: sticky profile card ------------------------------------- -->
@@ -26,8 +34,8 @@ layout: default
     {%- else -%}
       <!-- Placeholder monogram. To use a real photo, add it to assets/img/ and
            set `profile.image` in _pages/about.md (e.g. image: profile.jpg). -->
-      <div class="bento-avatar" role="img" aria-label="{{ page.profile.monogram | default: 'ZC' }} monogram">
-        {{- page.profile.monogram | default: 'ZC' -}}
+      <div class="bento-avatar" role="img" aria-label="{{ page.profile.monogram | default: 'YS' }} monogram">
+        {{- page.profile.monogram | default: 'YS' -}}
       </div>
     {%- endif -%}
 
@@ -139,7 +147,10 @@ layout: default
                 {{ pub.title }}
               {%- endif -%}
             </h3>
-            <p class="bento-pub-authors">{{ pub.authors | replace: 'Zihan Chen', '<strong>Zihan Chen</strong>' }}</p>
+            {%- comment -%}Bold the site owner's name wherever it appears.{%- endcomment -%}
+            {%- capture self_name -%}{{ display_name | strip }}{%- endcapture -%}
+            {%- capture self_strong -%}<strong>{{ self_name }}</strong>{%- endcapture -%}
+            <p class="bento-pub-authors">{{ pub.authors | replace: self_name, self_strong }}</p>
             <p class="bento-pub-meta">
               <span class="bento-chip">{{ pub.venue }}</span>
               <span class="bento-chip bento-chip-year">{{ pub.year }}</span>
@@ -158,9 +169,8 @@ layout: default
       {%- if scholar_user -%}
         <a
           class="bento-btn bento-btn-primary"
-          href="https://scholar.google.com/citations?user={{ scholar_user }}"
-          target="_blank"
-          rel="noopener"
+          href="{{ scholar_href }}"
+          {% if scholar_href contains '://' %}target="_blank" rel="noopener"{% endif %}
         >
           <i class="ai ai-google-scholar" aria-hidden="true"></i>
           Google Scholar
