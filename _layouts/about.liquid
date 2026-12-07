@@ -21,6 +21,7 @@ layout: default
 <div class="about-bento">
   <!-- Left column: sticky profile card ------------------------------------- -->
   <aside class="bento-card bento-profile" aria-label="Profile">
+    <div class="bento-avatar-wrap">
     {%- if page.profile.image -%}
       {%- assign profile_image_path = page.profile.image | prepend: 'assets/img/' -%}
       <img
@@ -38,6 +39,9 @@ layout: default
         {{- page.profile.monogram | default: 'YS' -}}
       </div>
     {%- endif -%}
+      <span class="bento-avatar-deco deco-a" aria-hidden="true">🎓</span>
+      <span class="bento-avatar-deco deco-b" aria-hidden="true">🤖</span>
+    </div>
 
     <h1 class="bento-name">{{ display_name | strip }}</h1>
 
@@ -45,7 +49,10 @@ layout: default
       <p class="bento-name-en">{{ page.profile.english_name }}</p>
     {%- endif -%}
     {%- if page.profile.role -%}
-      <p class="bento-role">{{ page.profile.role }}</p>
+      <p class="bento-role">
+        <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+        {{ page.profile.role }}
+      </p>
     {%- endif -%}
     {%- if page.profile.bio -%}
       <p class="bento-bio">{{ page.profile.bio | strip }}</p>
@@ -121,7 +128,27 @@ layout: default
       </div>
     {%- endif -%}
 
-    {%- if email_address -%}
+    {%- if page.profile.contacts -%}
+      <div class="bento-contact-list">
+        {%- for contact in page.profile.contacts -%}
+          <div class="bento-contact">
+            {%- if contact.href -%}
+              <a href="{{ contact.href }}">
+                <i class="{{ contact.icon | default: 'fa-solid fa-circle-info' }}" aria-hidden="true"></i>
+                <span class="bento-contact-label">{{ contact.label }}</span>
+                <span class="bento-contact-value">{{ contact.value }}</span>
+              </a>
+            {%- else -%}
+              <span class="bento-contact-inner">
+                <i class="{{ contact.icon | default: 'fa-solid fa-circle-info' }}" aria-hidden="true"></i>
+                <span class="bento-contact-label">{{ contact.label }}</span>
+                <span class="bento-contact-value">{{ contact.value }}</span>
+              </span>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- elsif email_address -%}
       <div class="bento-contact">
         <a href="mailto:{{ email_address }}">
           <i class="fa-solid fa-envelope" aria-hidden="true"></i>
@@ -140,6 +167,9 @@ layout: default
             {%- if entry.year -%}
               <span class="bento-timeline-year">{{ entry.year }}</span>
             {%- endif -%}
+            {%- if entry.advisor -%}
+              <span class="bento-timeline-advisor">{{ entry.advisor }}</span>
+            {%- endif -%}
           </li>
         {%- endfor -%}
       </ol>
@@ -156,11 +186,37 @@ layout: default
       <div class="bento-prose">{{ content }}</div>
     </section>
 
+    {%- if page.memberships -%}
+    <section class="bento-card bento-memberships" id="memberships" aria-labelledby="bento-memberships-title">
+      <h2 class="bento-card-title" id="bento-memberships-title">
+        <i class="fa-solid fa-users" aria-hidden="true"></i>
+        Academic Memberships
+      </h2>
+      <ul class="bento-membership-list">
+        {%- for membership in page.memberships -%}
+          <li class="bento-membership">
+            <span class="bento-membership-icon">
+              <i class="{{ membership.icon | default: 'fa-solid fa-users' }}" aria-hidden="true"></i>
+            </span>
+            <span class="bento-membership-body">
+              <strong>{{ membership.name }}</strong>
+              <span class="bento-membership-since">{{ membership.since }}</span>
+              {%- if membership.note -%}
+                <span class="bento-membership-note">{{ membership.note }}</span>
+              {%- endif -%}
+            </span>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </section>
+    {%- endif -%}
+
     <section class="bento-card bento-research" id="research" aria-labelledby="bento-research-title">
       <h2 class="bento-card-title" id="bento-research-title">
         <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
         Research Interests
       </h2>
+      <p class="bento-subsection">Core Research Directions</p>
       <div class="bento-research-grid">
         {%- for item in page.research_interests -%}
           <article class="bento-research-card">
@@ -172,7 +228,13 @@ layout: default
               {%- if item.description -%}
                 <p>{{ item.description }}</p>
               {%- endif -%}
-              {%- if item.tag -%}
+              {%- if item.tags -%}
+                <span class="bento-tag-row">
+                  {%- for tag in item.tags -%}
+                    <span class="bento-chip">{{ tag }}</span>
+                  {%- endfor -%}
+                </span>
+              {%- elsif item.tag -%}
                 <span class="bento-chip">{{ item.tag }}</span>
               {%- endif -%}
             </div>
@@ -274,10 +336,17 @@ layout: default
         <span class="bento-title-note">placeholder data</span>
       </h2>
       <dl class="bento-stat-list">
-        <div><dt>Repositories</dt><dd>0</dd></div>
-        <div><dt>Stars</dt><dd>0</dd></div>
-        <div><dt>Languages</dt><dd>&mdash;</dd></div>
+        <div><dt>Repositories</dt><dd>{{ page.github_placeholder.repos | default: 0 }}</dd></div>
+        <div><dt>Followers</dt><dd>{{ page.github_placeholder.followers | default: 0 }}</dd></div>
+        <div><dt>Following</dt><dd>{{ page.github_placeholder.following | default: 0 }}</dd></div>
+        <div><dt>Stars</dt><dd>{{ page.github_placeholder.stars | default: 0 }}</dd></div>
       </dl>
+      <div class="bento-lang-row">
+        <span class="bento-lang-label">Languages</span>
+        {%- for language in page.github_placeholder.languages -%}
+          <span class="bento-chip">{{ language }}</span>
+        {%- endfor -%}
+      </div>
       <div class="bento-heatmap" role="img" aria-label="Placeholder contribution graph">
         <div class="bento-heatmap-grid" aria-hidden="true">
           {%- for i in (1..140) -%}

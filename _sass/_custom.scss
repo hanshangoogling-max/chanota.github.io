@@ -93,6 +93,44 @@ html[data-theme="dark"] .about-bento {
   text-align: center;
 }
 
+.bento-avatar-wrap {
+  position: relative;
+  display: inline-block;
+  margin: 0 auto;
+}
+
+.bento-avatar-deco {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--bento-border);
+  border-radius: 50%;
+  background-color: var(--bento-card-bg);
+  box-shadow: 0 4px 10px -6px rgba(16, 24, 40, 0.35);
+  font-size: 0.8rem;
+  line-height: 1;
+  user-select: none;
+}
+
+.bento-avatar-deco.deco-a {
+  top: 0;
+  left: -16px;
+}
+
+.bento-avatar-deco.deco-b {
+  right: -14px;
+  bottom: 4px;
+}
+
+.bento-role i {
+  margin-right: 4px;
+  color: var(--bento-accent);
+  font-size: 0.72em;
+}
+
 .bento-avatar {
   display: flex;
   align-items: center;
@@ -283,10 +321,21 @@ html[data-theme="dark"] .bento-social-btn:hover {
 
 // Contact card ----------------------------------------------------------------
 
+.bento-contact-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
 .bento-contact {
   margin-top: 12px;
 
-  a {
+  .bento-contact-list & {
+    margin-top: 0;
+  }
+
+  a,
+  .bento-contact-inner {
     display: flex;
     align-items: center;
     gap: 9px;
@@ -312,7 +361,8 @@ html[data-theme="dark"] .bento-social-btn:hover {
   }
 }
 
-html[data-theme="dark"] .bento-contact a {
+html[data-theme="dark"] .bento-contact a,
+html[data-theme="dark"] .bento-contact-inner {
   background-color: rgba(255, 255, 255, 0.05);
 }
 
@@ -409,6 +459,20 @@ html[data-theme="dark"] .bento-contact a {
   line-height: 1.4;
 }
 
+.bento-timeline-advisor {
+  color: var(--bento-muted);
+  font-size: 0.68rem;
+  line-height: 1.4;
+}
+
+.bento-timeline li:nth-child(even)::before {
+  border-color: rgba(56, 125, 220, 0.45);
+}
+
+html[data-theme="dark"] .bento-timeline li:nth-child(even)::before {
+  border-color: rgba(120, 174, 255, 0.5);
+}
+
 // -----------------------------------------------------------------------------
 // Right column grid
 // -----------------------------------------------------------------------------
@@ -421,6 +485,7 @@ html[data-theme="dark"] .bento-contact a {
 }
 
 .bento-about,
+.bento-memberships,
 .bento-research,
 .bento-publications,
 .bento-github,
@@ -793,7 +858,7 @@ html[data-theme="dark"] .bento-badge-status {
 
 .bento-stat-list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
   margin: 0 0 14px;
 
@@ -969,6 +1034,103 @@ html[data-theme="dark"] .bento-cell.l4 {
   background-color: var(--bento-accent);
 }
 
+// Memberships -------------------------------------------------------------------
+
+.bento-membership-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bento-membership {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid var(--bento-border);
+  border-radius: 10px;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.bento-membership:hover {
+  transform: translateY(-2px);
+  border-color: var(--bento-accent-border);
+}
+
+.bento-membership-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: var(--bento-accent-soft);
+  color: var(--bento-accent);
+  font-size: 0.9rem;
+}
+
+.bento-membership-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+
+  strong {
+    color: var(--global-text-color);
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+}
+
+.bento-membership-since {
+  color: var(--bento-muted);
+  font-size: 0.74rem;
+}
+
+.bento-membership-note {
+  color: var(--bento-muted);
+  font-size: 0.7rem;
+  line-height: 1.4;
+}
+
+// Section sub-label, tag rows, language row --------------------------------------
+
+.bento-subsection {
+  margin: 0 0 10px;
+  color: var(--bento-muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.bento-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.bento-lang-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.bento-lang-label {
+  margin-right: 2px;
+  color: var(--bento-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
 // -----------------------------------------------------------------------------
 // Call to action
 // -----------------------------------------------------------------------------
@@ -1060,9 +1222,12 @@ html[data-theme="dark"] .bento-cell.l4 {
   }
 
   .bento-research-grid,
-  .bento-project-grid,
-  .bento-stat-list {
+  .bento-project-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bento-stat-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .bento-grid {

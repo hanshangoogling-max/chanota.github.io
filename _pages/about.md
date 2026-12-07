@@ -22,17 +22,29 @@ profile:
     Placeholder research introduction — two or three lines about the problems you
     work on, the methods you use, and the questions that keep you curious. Replace
     this copy with a short, real summary when the profile is ready.
-  # Placeholder education timeline: school / degree / years.
+  # Placeholder contact cards shown under the social row.
+  contacts:
+    - label: Email
+      value: sicheng.yue@example.com
+      icon: fa-solid fa-envelope
+      href: mailto:sicheng.yue@example.com
+    - label: Office
+      value: "[Your Building, Room 000]"
+      icon: fa-solid fa-location-dot
+  # Placeholder education timeline: school / degree / years / advisor.
   education:
     - school: "[Your University]"
       degree: "B.Eng. in [Your Major]"
       year: "2021 – 2025"
+      advisor: "Advisor: [Name]"
     - school: "[Your University]"
       degree: "M.S. in [Your Major]"
       year: "2025 – 2027"
+      advisor: "Advisor: [Name]"
     - school: "Southern University of Science and Technology"
       degree: "Visiting Student · [Lab]"
       year: "2026 – Present"
+      advisor: "Advisor: [Name]"
 
 research_keywords:
   - Computer Vision
@@ -44,19 +56,60 @@ research_interests:
   - icon: fa-solid fa-eye
     title: Computer Vision
     description: Placeholder description — replace with one line about this research area.
-    tag: Venue 2025
+    tags:
+      - CVPR 2025
+      - ICCV 2025
   - icon: fa-solid fa-chart-line
     title: Machine Learning
     description: Placeholder description — replace with one line about this research area.
-    tag: Venue 2025
+    tags:
+      - NeurIPS 2025
+      - ICML 2025
   - icon: fa-solid fa-language
     title: Multimodal Learning
     description: Placeholder description — replace with one line about this research area.
-    tag: Venue 2025
+    tags:
+      - ACL 2025
+      - EMNLP 2025
   - icon: fa-solid fa-layer-group
     title: Representation Learning
     description: Placeholder description — replace with one line about this research area.
-    tag: Venue 2025
+    tags:
+      - ICLR 2025
+      - TPAMI 2025
+  - icon: fa-solid fa-heart-pulse
+    title: Medical Imaging
+    description: Placeholder description — replace with one line about this research area.
+    tags:
+      - MICCAI 2025
+      - TMI 2025
+  - icon: fa-solid fa-bolt
+    title: Efficient AI
+    description: Placeholder description — replace with one line about this research area.
+    tags:
+      - CVPR 2024
+      - ICML 2024
+
+# Placeholder academic memberships.
+memberships:
+  - name: "Member, [Academic Society]"
+    since: "2026 – Present"
+    icon: fa-solid fa-users
+    note: "Placeholder membership — replace with your real society and dates."
+  - name: "Member, [Student Chapter]"
+    since: "2024 – 2025"
+    icon: fa-solid fa-user-graduate
+    note: "Placeholder membership — replace with your real society and dates."
+
+# Placeholder GitHub summary (no live API calls).
+github_placeholder:
+  repos: 0
+  followers: 0
+  following: 0
+  stars: 0
+  languages:
+    - Python
+    - Jupyter Notebook
 
 # Each item links to the publications page for now; swap in real entries later.
 selected_publications:
@@ -96,6 +149,10 @@ skills:
     icon: fa-solid fa-square-root-variable
   - name: Git
     icon: fa-brands fa-git-alt
+  - name: Docker
+    icon: fa-brands fa-docker
+  - name: Linux
+    icon: fa-brands fa-linux
 
 projects:
   - name: "Placeholder Project One"
