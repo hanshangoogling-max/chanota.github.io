@@ -1,80 +1,181 @@
 ---
 layout: default
 ---
-<div class="post">
-  <header class="post-header">
-    <h1 class="post-title">
-      {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-      {% else %}
-        {{ site.title }}
-      {% endif %}
-    </h1>
-    <p class="desc">{{ page.subtitle }}</p>
-  </header>
+{%- assign display_name = site.title -%}
+{%- if site.title == 'blank' -%}
+  {%- capture display_name -%}{{ site.first_name }} {{ site.middle_name }} {{ site.last_name }}{%- endcapture -%}
+{%- endif -%}
 
-  <article>
-    {% if page.profile %}
-      <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
+{%- assign scholar_user = site.data.socials.scholar_userid -%}
+{%- assign email_address = site.data.socials.email -%}
+{%- assign cv_url = site.data.socials.cv_pdf | default: '/assets/pdf/gitio.pdf' -%}
+
+<div class="about-bento">
+  <!-- Left column: sticky profile card ------------------------------------- -->
+  <aside class="bento-card bento-profile" aria-label="Profile">
+    {%- if page.profile.image -%}
+      {%- assign profile_image_path = page.profile.image | prepend: 'assets/img/' -%}
+      <img
+        class="bento-avatar-img"
+        src="{{ profile_image_path | relative_url }}"
+        alt="{{ display_name | strip }}"
+        width="108"
+        height="108"
+        loading="eager"
+      >
+    {%- else -%}
+      <!-- Placeholder monogram. To use a real photo, add it to assets/img/ and
+           set `profile.image` in _pages/about.md (e.g. image: profile.jpg). -->
+      <div class="bento-avatar" role="img" aria-label="{{ page.profile.monogram | default: 'ZC' }} monogram">
+        {{- page.profile.monogram | default: 'ZC' -}}
       </div>
-    {% endif %}
+    {%- endif -%}
 
-    <div class="clearfix">{{ content }}</div>
+    <h1 class="bento-name">{{ display_name | strip }}</h1>
 
-    <!-- News -->
-    {% if page.announcements and page.announcements.enabled %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">news</a>
-      </h2>
-      {% include news.liquid limit=true %}
-    {% endif %}
+    {%- if page.profile.role -%}
+      <p class="bento-role">{{ page.profile.role }}</p>
+    {%- endif -%}
+    {%- if page.profile.affiliation -%}
+      <p class="bento-affiliation">{{ page.profile.affiliation }}</p>
+    {%- endif -%}
+    {%- if page.subtitle -%}
+      <p class="bento-email">{{ page.subtitle }}</p>
+    {%- endif -%}
 
-    <!-- Latest posts -->
-    {% if page.latest_posts and page.latest_posts.enabled %}
-      <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">latest posts</a>
-      </h2>
-      {% include latest_posts.liquid %}
-    {% endif %}
+    {%- if page.research_keywords -%}
+      <ul class="bento-keywords">
+        {%- for keyword in page.research_keywords -%}
+          <li>{{ keyword }}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
 
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      <h2>
-        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">selected publications</a>
-      </h2>
-      {% include selected_papers.liquid %}
-    {% endif %}
+    {%- if page.profile.location -%}
+      <p class="bento-location">
+        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+        <span>{{ page.profile.location }}</span>
+      </p>
+    {%- endif -%}
 
-    <!-- Social -->
-    {% if page.social %}
-      <div class="social">
-        <div class="contact-icons">{% social_links %}</div>
-
-        <div class="contact-note">{{ site.contact_note }}</div>
+    {%- if page.social -%}
+      <div class="bento-social" aria-label="Social links">
+        {% social_links %}
       </div>
-    {% endif %}
+    {%- endif -%}
+  </aside>
 
-    {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
-      {% include newsletter.liquid center=true %}
-    {% endif %}
-  </article>
+  <!-- Right column: bento grid --------------------------------------------- -->
+  <div class="bento-grid">
+    <section class="bento-card bento-about" id="about" aria-labelledby="bento-about-title">
+      <h2 class="bento-card-title" id="bento-about-title">
+        <i class="fa-solid fa-user" aria-hidden="true"></i>
+        About
+      </h2>
+      <div class="bento-prose">{{ content }}</div>
+    </section>
+
+    <section class="bento-card bento-research" id="research" aria-labelledby="bento-research-title">
+      <h2 class="bento-card-title" id="bento-research-title">
+        <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
+        Research Interests
+      </h2>
+      <ul class="bento-interest-list">
+        {%- for item in page.research_interests -%}
+          <li>
+            <span class="bento-interest-icon">
+              <i class="{{ item.icon | default: 'fa-solid fa-circle-dot' }}" aria-hidden="true"></i>
+            </span>
+            <span class="bento-interest-body">
+              <strong>{{ item.title }}</strong>
+              {%- if item.description -%}
+                <span>{{ item.description }}</span>
+              {%- endif -%}
+            </span>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </section>
+
+    <section class="bento-card bento-news" id="news" aria-labelledby="bento-news-title">
+      <h2 class="bento-card-title" id="bento-news-title">
+        <i class="fa-solid fa-bullhorn" aria-hidden="true"></i>
+        News
+      </h2>
+      <ul class="bento-news-list">
+        {%- assign news_items = site.news | sort: 'date' | reverse -%}
+        {%- assign news_limit = page.announcements.limit | default: 4 -%}
+        {%- if news_limit > 4 -%}{%- assign news_limit = 4 -%}{%- endif -%}
+        {%- for item in news_items limit: news_limit -%}
+          <li>
+            <time datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: '%b %Y' }}</time>
+            <span class="bento-news-text">
+              {%- if item.inline -%}
+                {{ item.content | remove: '<p>' | remove: '</p>' | emojify | strip }}
+              {%- else -%}
+                <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+              {%- endif -%}
+            </span>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <div class="bento-more">
+        <a href="{{ '/news/' | relative_url }}">All news <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </section>
+
+    <section class="bento-card bento-publications" id="selected-publications" aria-labelledby="bento-pubs-title">
+      <h2 class="bento-card-title" id="bento-pubs-title">
+        <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+        Selected Publications
+      </h2>
+      <ul class="bento-pub-list">
+        {%- for pub in page.selected_publications -%}
+          <li class="bento-pub">
+            <h3 class="bento-pub-title">
+              {%- if pub.url -%}
+                <a href="{{ pub.url }}" {% if pub.url contains '://' %}target="_blank" rel="noopener"{% endif %}>{{ pub.title }}</a>
+              {%- else -%}
+                {{ pub.title }}
+              {%- endif -%}
+            </h3>
+            <p class="bento-pub-authors">{{ pub.authors | replace: 'Zihan Chen', '<strong>Zihan Chen</strong>' }}</p>
+            <p class="bento-pub-meta">
+              <span class="bento-chip">{{ pub.venue }}</span>
+              <span class="bento-chip bento-chip-year">{{ pub.year }}</span>
+            </p>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <div class="bento-more">
+        <a href="{{ '/publications/' | relative_url }}">
+          View all publications <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </section>
+
+    <div class="bento-cta">
+      {%- if scholar_user -%}
+        <a
+          class="bento-btn bento-btn-primary"
+          href="https://scholar.google.com/citations?user={{ scholar_user }}"
+          target="_blank"
+          rel="noopener"
+        >
+          <i class="ai ai-google-scholar" aria-hidden="true"></i>
+          Google Scholar
+        </a>
+      {%- endif -%}
+      {%- if email_address -%}
+        <a class="bento-btn" href="mailto:{{ email_address }}">
+          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          Email
+        </a>
+      {%- endif -%}
+      <a class="bento-btn" href="{{ cv_url | relative_url }}" target="_blank" rel="noopener">
+        <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+        CV
+      </a>
+    </div>
+  </div>
 </div>

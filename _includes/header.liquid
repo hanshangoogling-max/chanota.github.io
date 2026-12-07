@@ -117,6 +117,14 @@
               {% endif %}
             {% endif %}
           {% endfor %}
+
+          {% assign cv_pdf = site.data.socials.cv_pdf %}
+          {% if cv_pdf %}
+            <!-- CV (PDF) -->
+            <li class="nav-item">
+              <a class="nav-link" href="{{ cv_pdf | relative_url }}" target="_blank" rel="noopener">CV</a>
+            </li>
+          {% endif %}
           {% if site.search_enabled %}
             <!-- Search -->
             <li class="nav-item">
@@ -124,8 +132,7 @@
                 <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span>
               </button>
             </li>
-          {% endif %}
-          {% if site.enable_darkmode %}
+          {% endif %}          {% if site.enable_darkmode %}
             <!-- Toogle theme mode -->
             <li class="toggle-container">
               <button id="light-toggle" title="Change theme">
