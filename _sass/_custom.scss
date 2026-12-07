@@ -10,18 +10,18 @@
 // -----------------------------------------------------------------------------
 
 .about-bento {
-  --bento-accent: #{v.$academic-blue};
-  --bento-accent-strong: #1658c4; // small-sized text on tinted backgrounds
-  --bento-accent-soft: rgba(31, 111, 235, 0.08);
-  --bento-accent-border: rgba(31, 111, 235, 0.22);
+  --bento-accent: #{v.$academic-green};
+  --bento-accent-strong: #146b4a; // small-sized text on tinted backgrounds
+  --bento-accent-soft: rgba(31, 122, 85, 0.08);
+  --bento-accent-border: rgba(31, 122, 85, 0.16);
   --bento-border: var(--global-divider-color);
   --bento-muted: #5b6573;
   --bento-card-bg: var(--global-card-bg-color);
   --bento-radius: 12px;
   --bento-gap: 22px;
-  --bento-btn-primary-bg: #{v.$academic-blue};
-  --bento-btn-primary-border: #{v.$academic-blue};
-  --bento-btn-primary-hover: #1658c4;
+  --bento-btn-primary-bg: #{v.$academic-green};
+  --bento-btn-primary-border: #{v.$academic-green};
+  --bento-btn-primary-hover: #196247;
   --bento-shadow:
     0 1px 2px rgba(16, 24, 40, 0.04),
     0 10px 26px -16px rgba(16, 24, 40, 0.14);
@@ -35,15 +35,15 @@
 }
 
 html[data-theme="dark"] .about-bento {
-  --bento-accent: #{v.$academic-blue-dark};
-  --bento-accent-strong: #a7caff;
-  --bento-accent-soft: rgba(77, 155, 255, 0.14);
-  --bento-accent-border: rgba(77, 155, 255, 0.32);
+  --bento-accent: #{v.$academic-green-dark};
+  --bento-accent-strong: #8fe3c0;
+  --bento-accent-soft: rgba(92, 207, 162, 0.12);
+  --bento-accent-border: rgba(92, 207, 162, 0.2);
   --bento-border: #3d434c;
   --bento-muted: #aab4c0;
-  --bento-btn-primary-bg: #2563eb;
-  --bento-btn-primary-border: #2563eb;
-  --bento-btn-primary-hover: #1d4ed8;
+  --bento-btn-primary-bg: #2b9b75;
+  --bento-btn-primary-border: #2b9b75;
+  --bento-btn-primary-hover: #248562;
   --bento-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 
@@ -101,7 +101,7 @@ html[data-theme="dark"] .about-bento {
   height: 108px;
   margin: 0 auto;
   border-radius: 50%;
-  background-image: linear-gradient(150deg, #2f7cf0 0%, #1a5cc8 100%);
+  background-image: linear-gradient(150deg, #2e9a6d 0%, #176046 100%);
   box-shadow: 0 0 0 4px var(--bento-accent-soft);
   color: #fff;
   font-size: 2.1rem;
@@ -112,7 +112,7 @@ html[data-theme="dark"] .about-bento {
 }
 
 html[data-theme="dark"] .bento-avatar {
-  background-image: linear-gradient(150deg, #5aa4ff 0%, #2c74d8 100%);
+  background-image: linear-gradient(150deg, #6fdcb2 0%, #2f9d78 100%);
   color: #fff;
 }
 

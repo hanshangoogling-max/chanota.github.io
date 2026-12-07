@@ -138,6 +138,7 @@ kramdown:
 # Includes & excludes
 include: ["_pages", "_scripts"]
 exclude:
+  - assets/jupyter/ # demo notebooks need the (not installed) `jupyter` CLI
   - bin/
   - CONTRIBUTING.md
   - CUSTOMIZE.md

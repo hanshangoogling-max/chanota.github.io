@@ -32,15 +32,15 @@ $grey-900: #212529;
 $white-color: #ffffff !default;
 $black-color: #000000 !default;
 
-// Academic accent colors (site theme)
+// Academic accent colors (site theme) — muted academic green.
 // Single source of truth for the homepage/bento accent: change these two
 // values to re-theme the whole site (light mode / dark mode respectively).
-$academic-blue: #1f6feb !default;
-$academic-blue-dark: #4d9bff !default;
+$academic-green: #1f7a55 !default;
+$academic-green-dark: #5ccfa2 !default;
 
 // Theme colors
 
-$code-bg-color-light: rgba($academic-blue, 0.05);
+$code-bg-color-light: rgba($academic-green, 0.06);
 $code-bg-color-dark: #2c3237 !default;
 
 // Font awesome location
