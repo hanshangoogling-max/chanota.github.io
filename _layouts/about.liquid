@@ -41,35 +41,100 @@ layout: default
 
     <h1 class="bento-name">{{ display_name | strip }}</h1>
 
+    {%- if page.profile.english_name -%}
+      <p class="bento-name-en">{{ page.profile.english_name }}</p>
+    {%- endif -%}
     {%- if page.profile.role -%}
       <p class="bento-role">{{ page.profile.role }}</p>
     {%- endif -%}
-    {%- if page.profile.affiliation -%}
-      <p class="bento-affiliation">{{ page.profile.affiliation }}</p>
-    {%- endif -%}
-    {%- if page.subtitle -%}
-      <p class="bento-email">{{ page.subtitle }}</p>
-    {%- endif -%}
-
-    {%- if page.research_keywords -%}
-      <ul class="bento-keywords">
-        {%- for keyword in page.research_keywords -%}
-          <li>{{ keyword }}</li>
-        {%- endfor -%}
-      </ul>
+    {%- if page.profile.bio -%}
+      <p class="bento-bio">{{ page.profile.bio | strip }}</p>
     {%- endif -%}
 
     {%- if page.profile.location -%}
       <p class="bento-location">
-        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+        <span class="bento-pin" aria-hidden="true">📍</span>
         <span>{{ page.profile.location }}</span>
       </p>
     {%- endif -%}
 
     {%- if page.social -%}
+      {%- assign orcid_id = site.data.socials.orcid_id -%}
+      {%- assign orcid_href = 'https://orcid.org/' | append: orcid_id -%}
+      {%- if orcid_id == '#' -%}
+        {%- assign orcid_href = '#' -%}
+      {%- endif -%}
       <div class="bento-social" aria-label="Social links">
-        {% social_links %}
+        <a
+          class="bento-social-btn"
+          href="{{ cv_url | relative_url }}"
+          target="_blank"
+          rel="noopener"
+          title="CV"
+          aria-label="CV"
+        >
+          <i class="ai ai-cv" aria-hidden="true"></i>
+        </a>
+        {%- if email_address -%}
+          <a class="bento-social-btn" href="mailto:{{ email_address }}" title="Email" aria-label="Email">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          </a>
+        {%- endif -%}
+        {%- if site.data.socials.github_username -%}
+          <a
+            class="bento-social-btn"
+            href="https://github.com/{{ site.data.socials.github_username }}"
+            target="_blank"
+            rel="noopener"
+            title="GitHub"
+            aria-label="GitHub"
+          >
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+          </a>
+        {%- endif -%}
+        <a
+          class="bento-social-btn"
+          href="{{ scholar_href }}"
+          {% if scholar_href contains '://' %}target="_blank" rel="noopener"{% endif %}
+          title="Google Scholar"
+          aria-label="Google Scholar"
+        >
+          <i class="ai ai-google-scholar" aria-hidden="true"></i>
+        </a>
+        <a
+          class="bento-social-btn"
+          href="{{ orcid_href }}"
+          {% if orcid_href contains '://' %}target="_blank" rel="noopener"{% endif %}
+          title="ORCID"
+          aria-label="ORCID"
+        >
+          <i class="ai ai-orcid" aria-hidden="true"></i>
+        </a>
       </div>
+    {%- endif -%}
+
+    {%- if email_address -%}
+      <div class="bento-contact">
+        <a href="mailto:{{ email_address }}">
+          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          <span class="bento-contact-label">Email</span>
+          <span class="bento-contact-value">{{ email_address }}</span>
+        </a>
+      </div>
+    {%- endif -%}
+
+    {%- if page.profile.education -%}
+      <ol class="bento-timeline" aria-label="Education">
+        {%- for entry in page.profile.education -%}
+          <li>
+            <span class="bento-timeline-school">{{ entry.school }}</span>
+            <span class="bento-timeline-degree">{{ entry.degree }}</span>
+            {%- if entry.year -%}
+              <span class="bento-timeline-year">{{ entry.year }}</span>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ol>
     {%- endif -%}
   </aside>
 

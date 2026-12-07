@@ -102,7 +102,10 @@ html[data-theme="dark"] .about-bento {
   margin: 0 auto;
   border-radius: 50%;
   background-image: linear-gradient(150deg, #2e9a6d 0%, #176046 100%);
-  box-shadow: 0 0 0 4px var(--bento-accent-soft);
+  box-shadow:
+    0 0 0 4px var(--bento-accent-soft),
+    0 0 0 5px var(--bento-accent-border),
+    0 10px 24px -14px rgba(31, 122, 85, 0.55);
   color: #fff;
   font-size: 2.1rem;
   font-weight: 700;
@@ -125,15 +128,35 @@ html[data-theme="dark"] .bento-avatar {
   margin: 0 auto;
   border-radius: 50%;
   object-fit: cover;
-  box-shadow: 0 0 0 4px var(--bento-accent-soft);
+  box-shadow:
+    0 0 0 4px var(--bento-accent-soft),
+    0 0 0 5px var(--bento-accent-border);
 }
 
 .bento-name {
-  margin: 14px 0 6px;
+  margin: 14px 0 2px;
   font-size: 1.45rem;
   font-weight: 700;
   line-height: 1.25;
   color: var(--global-text-color);
+  overflow-wrap: anywhere;
+}
+
+.bento-name-en {
+  margin: 0 0 8px;
+  color: var(--bento-muted);
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  line-height: 1.4;
+}
+
+.bento-bio {
+  margin: 10px 0 14px;
+  color: var(--bento-muted);
+  font-size: 0.79rem;
+  line-height: 1.6;
+  text-align: left;
   overflow-wrap: anywhere;
 }
 
@@ -213,31 +236,177 @@ html[data-theme="dark"] .bento-avatar {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 8px;
   margin-top: 2px;
   padding-top: 14px;
   border-top: 1px solid var(--bento-border);
+}
+
+.bento-social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--bento-border);
+  border-radius: 10px;
+  background-color: var(--bento-card-bg);
+  color: var(--bento-muted);
+  font-size: 1.05rem;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.15s ease;
+
+  &:hover {
+    border-color: var(--bento-accent);
+    background-color: var(--bento-accent-soft);
+    box-shadow: 0 6px 14px -10px rgba(31, 122, 85, 0.55);
+    color: var(--bento-accent);
+    text-decoration: none;
+    transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--bento-accent);
+    outline-offset: 2px;
+  }
+}
+
+html[data-theme="dark"] .bento-social-btn:hover {
+  box-shadow: 0 6px 14px -10px rgba(92, 207, 162, 0.5);
+}
+
+// Contact card ----------------------------------------------------------------
+
+.bento-contact {
+  margin-top: 12px;
 
   a {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    color: var(--bento-muted);
-    font-size: 1rem;
-    line-height: 1;
+    gap: 9px;
+    padding: 9px 11px;
+    border-radius: 10px;
+    background-color: rgba(0, 0, 0, 0.035);
+    color: var(--global-text-color);
+    text-decoration: none;
     transition:
-      color 0.15s ease,
-      background-color 0.15s ease;
+      background-color 0.15s ease,
+      color 0.15s ease;
+
+    i {
+      flex: 0 0 auto;
+      color: var(--bento-accent);
+      font-size: 0.85rem;
+    }
 
     &:hover {
       background-color: var(--bento-accent-soft);
-      color: var(--bento-accent);
       text-decoration: none;
     }
   }
+}
+
+html[data-theme="dark"] .bento-contact a {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.bento-contact-label {
+  flex: 0 0 auto;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.bento-contact-value {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--bento-muted);
+  font-size: 0.74rem;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+// Education timeline ----------------------------------------------------------
+
+.bento-timeline {
+  position: relative;
+  margin: 16px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--bento-border);
+  list-style: none;
+  text-align: left;
+
+  &::before {
+    position: absolute;
+    top: 22px;
+    bottom: 8px;
+    left: 7px;
+    width: 1px;
+    background-color: var(--bento-border);
+    content: "";
+  }
+
+  li {
+    position: relative;
+    display: grid;
+    gap: 1px;
+    margin-bottom: 12px;
+    padding-left: 26px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    &::before {
+      position: absolute;
+      top: 4px;
+      left: 0;
+      width: 13px;
+      height: 13px;
+      border: 2px solid var(--bento-accent-border);
+      border-radius: 50%;
+      background-color: var(--bento-card-bg);
+      content: "";
+      transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        box-shadow 0.15s ease;
+    }
+
+    &:hover::before {
+      border-color: var(--bento-accent);
+      background-color: var(--bento-accent);
+      box-shadow: 0 0 0 4px var(--bento-accent-soft);
+    }
+  }
+}
+
+.bento-timeline-school {
+  color: var(--global-text-color);
+  font-size: 0.79rem;
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.bento-timeline-degree {
+  color: var(--bento-muted);
+  font-size: 0.73rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.bento-timeline-year {
+  color: var(--bento-muted);
+  font-size: 0.68rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
 }
 
 // -----------------------------------------------------------------------------

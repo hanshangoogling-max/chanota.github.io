@@ -13,9 +13,26 @@ profile:
   image:
   image_circular: true # crops the image to make it circular
   monogram: YS
+  english_name: Sicheng YUE
   role: "[Your Program] · SUSTech"
   affiliation: Southern University of Science and Technology (SUSTech)
   location: Shenzhen, China
+  # 2–3 line placeholder research introduction shown under the identity line.
+  bio: >
+    Placeholder research introduction — two or three lines about the problems you
+    work on, the methods you use, and the questions that keep you curious. Replace
+    this copy with a short, real summary when the profile is ready.
+  # Placeholder education timeline: school / degree / years.
+  education:
+    - school: "[Your University]"
+      degree: "B.Eng. in [Your Major]"
+      year: "2021 – 2025"
+    - school: "[Your University]"
+      degree: "M.S. in [Your Major]"
+      year: "2025 – 2027"
+    - school: "Southern University of Science and Technology"
+      degree: "Visiting Student · [Lab]"
+      year: "2026 – Present"
 
 research_keywords:
   - Computer Vision

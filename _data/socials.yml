@@ -6,6 +6,7 @@ cv_pdf: /assets/pdf/example_pdf.pdf # template placeholder PDF (not a real CV)
 email: sicheng.yue@example.com # placeholder email address
 rss_icon: true # comment this line to hide the RSS icon
 scholar_userid: "#" # placeholder: no real Google Scholar profile yet
+orcid_id: "#" # placeholder: no real ORCID iD yet
 github_username: hanshangoogling-max # the demo owner's GitHub account
 # wechat_qr: # filename of your wechat qr-code saved as an image (e.g., wechat-qr.png if saved to assets/img/wechat-qr.png)
 # whatsapp_number: # your WhatsApp number (full phone number in international format. Omit any zeroes, brackets, or dashes when adding the phone number in international format.)
