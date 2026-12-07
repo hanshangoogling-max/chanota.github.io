@@ -44,15 +44,19 @@ research_interests:
   - icon: fa-solid fa-eye
     title: Computer Vision
     description: Placeholder description — replace with one line about this research area.
+    tag: Venue 2025
   - icon: fa-solid fa-chart-line
     title: Machine Learning
     description: Placeholder description — replace with one line about this research area.
+    tag: Venue 2025
   - icon: fa-solid fa-language
     title: Multimodal Learning
     description: Placeholder description — replace with one line about this research area.
+    tag: Venue 2025
   - icon: fa-solid fa-layer-group
     title: Representation Learning
     description: Placeholder description — replace with one line about this research area.
+    tag: Venue 2025
 
 # Each item links to the publications page for now; swap in real entries later.
 selected_publications:
@@ -60,17 +64,46 @@ selected_publications:
     authors: YUE Sicheng, Placeholder Coauthor
     venue: Placeholder Venue
     year: 2025
+    role: First Author
+    status: Published
     url: /publications/
   - title: "Placeholder Paper Title Two — Venue, 2025"
     authors: YUE Sicheng, Placeholder Coauthor
     venue: Placeholder Venue
     year: 2025
+    role: Co-author
+    status: Published
     url: /publications/
   - title: "Placeholder Paper Title Three — Venue, 2024"
     authors: YUE Sicheng, Placeholder Coauthor
     venue: Placeholder Venue
     year: 2024
+    role: First Author
+    status: Preprint
     url: /publications/
+
+# Placeholder skills and projects — replace with real content.
+skills:
+  - name: Python
+    icon: fa-brands fa-python
+  - name: PyTorch
+    icon: fa-solid fa-fire
+  - name: Transformers
+    icon: fa-solid fa-robot
+  - name: CUDA
+    icon: fa-solid fa-microchip
+  - name: LaTeX
+    icon: fa-solid fa-square-root-variable
+  - name: Git
+    icon: fa-brands fa-git-alt
+
+projects:
+  - name: "Placeholder Project One"
+    description: "One-line placeholder description of the project and your role."
+    language: Python
+  - name: "Placeholder Project Two"
+    description: "One-line placeholder description of the project and your role."
+    language: Jupyter Notebook
 
 selected_papers: false # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page

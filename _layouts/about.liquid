@@ -51,6 +51,14 @@ layout: default
       <p class="bento-bio">{{ page.profile.bio | strip }}</p>
     {%- endif -%}
 
+    {%- if page.research_keywords -%}
+      <ul class="bento-keywords" aria-label="Research keywords">
+        {%- for keyword in page.research_keywords -%}
+          <li>{{ keyword }}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
     {%- if page.profile.location -%}
       <p class="bento-location">
         <span class="bento-pin" aria-hidden="true">📍</span>
@@ -153,21 +161,66 @@ layout: default
         <i class="fa-solid fa-lightbulb" aria-hidden="true"></i>
         Research Interests
       </h2>
-      <ul class="bento-interest-list">
+      <div class="bento-research-grid">
         {%- for item in page.research_interests -%}
-          <li>
-            <span class="bento-interest-icon">
+          <article class="bento-research-card">
+            <span class="bento-research-icon">
               <i class="{{ item.icon | default: 'fa-solid fa-circle-dot' }}" aria-hidden="true"></i>
             </span>
-            <span class="bento-interest-body">
-              <strong>{{ item.title }}</strong>
+            <div class="bento-research-body">
+              <h3>{{ item.title }}</h3>
               {%- if item.description -%}
-                <span>{{ item.description }}</span>
+                <p>{{ item.description }}</p>
               {%- endif -%}
-            </span>
+              {%- if item.tag -%}
+                <span class="bento-chip">{{ item.tag }}</span>
+              {%- endif -%}
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+    </section>
+
+
+    <section class="bento-card bento-publications" id="selected-publications" aria-labelledby="bento-pubs-title">
+      <h2 class="bento-card-title" id="bento-pubs-title">
+        <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+        Selected Publications
+      </h2>
+      <ul class="bento-pub-list">
+        {%- for pub in page.selected_publications -%}
+          <li class="bento-pub">
+            <div class="bento-pub-main">
+              <h3 class="bento-pub-title">
+                {%- if pub.url -%}
+                  <a href="{{ pub.url }}" {% if pub.url contains '://' %}target="_blank" rel="noopener"{% endif %}>{{ pub.title }}</a>
+                {%- else -%}
+                  {{ pub.title }}
+                {%- endif -%}
+              </h3>
+              {%- comment -%}Bold the site owner's name wherever it appears.{%- endcomment -%}
+              {%- capture self_name -%}{{ display_name | strip }}{%- endcapture -%}
+              {%- capture self_strong -%}<strong>{{ self_name }}</strong>{%- endcapture -%}
+              <p class="bento-pub-authors">{{ pub.authors | replace: self_name, self_strong }}</p>
+              <p class="bento-pub-meta">
+                <span class="bento-chip">{{ pub.venue }}</span>
+                {%- if pub.role -%}
+                  <span class="bento-badge bento-badge-role">{{ pub.role }}</span>
+                {%- endif -%}
+                {%- if pub.status -%}
+                  <span class="bento-badge bento-badge-status">{{ pub.status }}</span>
+                {%- endif -%}
+              </p>
+            </div>
+            <div class="bento-pub-year" aria-hidden="true">{{ pub.year }}</div>
           </li>
         {%- endfor -%}
       </ul>
+      <div class="bento-more">
+        <a href="{{ '/publications/' | relative_url }}">
+          View all publications <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
     </section>
 
     <section class="bento-card bento-news" id="news" aria-labelledby="bento-news-title">
@@ -197,38 +250,79 @@ layout: default
       </div>
     </section>
 
-    <section class="bento-card bento-publications" id="selected-publications" aria-labelledby="bento-pubs-title">
-      <h2 class="bento-card-title" id="bento-pubs-title">
-        <i class="fa-solid fa-book-open" aria-hidden="true"></i>
-        Selected Publications
+    {%- if page.skills -%}
+    <section class="bento-card bento-skills" id="skills" aria-labelledby="bento-skills-title">
+      <h2 class="bento-card-title" id="bento-skills-title">
+        <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
+        Skills &amp; Tools
       </h2>
-      <ul class="bento-pub-list">
-        {%- for pub in page.selected_publications -%}
-          <li class="bento-pub">
-            <h3 class="bento-pub-title">
-              {%- if pub.url -%}
-                <a href="{{ pub.url }}" {% if pub.url contains '://' %}target="_blank" rel="noopener"{% endif %}>{{ pub.title }}</a>
-              {%- else -%}
-                {{ pub.title }}
-              {%- endif -%}
-            </h3>
-            {%- comment -%}Bold the site owner's name wherever it appears.{%- endcomment -%}
-            {%- capture self_name -%}{{ display_name | strip }}{%- endcapture -%}
-            {%- capture self_strong -%}<strong>{{ self_name }}</strong>{%- endcapture -%}
-            <p class="bento-pub-authors">{{ pub.authors | replace: self_name, self_strong }}</p>
-            <p class="bento-pub-meta">
-              <span class="bento-chip">{{ pub.venue }}</span>
-              <span class="bento-chip bento-chip-year">{{ pub.year }}</span>
-            </p>
+      <ul class="bento-skill-list">
+        {%- for skill in page.skills -%}
+          <li class="bento-skill-chip">
+            {%- if skill.icon -%}<i class="{{ skill.icon }}" aria-hidden="true"></i>{%- endif -%}
+            {{ skill.name }}
           </li>
         {%- endfor -%}
       </ul>
-      <div class="bento-more">
-        <a href="{{ '/publications/' | relative_url }}">
-          View all publications <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-        </a>
+    </section>
+    {%- endif -%}
+
+    <section class="bento-card bento-github" id="github" aria-labelledby="bento-github-title">
+      <h2 class="bento-card-title" id="bento-github-title">
+        <i class="fa-brands fa-github" aria-hidden="true"></i>
+        GitHub
+        <span class="bento-title-note">placeholder data</span>
+      </h2>
+      <dl class="bento-stat-list">
+        <div><dt>Repositories</dt><dd>0</dd></div>
+        <div><dt>Stars</dt><dd>0</dd></div>
+        <div><dt>Languages</dt><dd>&mdash;</dd></div>
+      </dl>
+      <div class="bento-heatmap" role="img" aria-label="Placeholder contribution graph">
+        <div class="bento-heatmap-grid" aria-hidden="true">
+          {%- for i in (1..140) -%}
+            {%- assign m = i | times: 37 | modulo: 100 -%}
+            {%- if m < 52 -%}{%- assign lvl = 0 -%}
+            {%- elsif m < 74 -%}{%- assign lvl = 1 -%}
+            {%- elsif m < 88 -%}{%- assign lvl = 2 -%}
+            {%- elsif m < 96 -%}{%- assign lvl = 3 -%}
+            {%- else -%}{%- assign lvl = 4 -%}{%- endif -%}
+            <span class="bento-cell l{{ lvl }}"></span>
+          {%- endfor -%}
+        </div>
+        <div class="bento-heatmap-legend">
+          <span>Less</span>
+          <span class="bento-cell l0"></span>
+          <span class="bento-cell l2"></span>
+          <span class="bento-cell l4"></span>
+          <span>More</span>
+        </div>
+        <p class="bento-heatmap-note">Placeholder &mdash; connect GitHub later.</p>
       </div>
     </section>
+
+    {%- if page.projects -%}
+    <section class="bento-card bento-projects" id="projects" aria-labelledby="bento-projects-title">
+      <h2 class="bento-card-title" id="bento-projects-title">
+        <i class="fa-solid fa-folder-open" aria-hidden="true"></i>
+        Projects
+      </h2>
+      <div class="bento-project-grid">
+        {%- for project in page.projects -%}
+          <a class="bento-project" href="#">
+            <span class="bento-project-icon"><i class="fa-solid fa-folder" aria-hidden="true"></i></span>
+            <span class="bento-project-body">
+              <strong>{{ project.name }}</strong>
+              <span class="bento-project-desc">{{ project.description }}</span>
+              {%- if project.language -%}
+                <span class="bento-project-lang"><span class="bento-lang-dot" aria-hidden="true"></span>{{ project.language }}</span>
+              {%- endif -%}
+            </span>
+          </a>
+        {%- endfor -%}
+      </div>
+    </section>
+    {%- endif -%}
 
     <div class="bento-cta">
       {%- if scholar_user -%}
